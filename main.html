@@ -88,9 +88,32 @@
         tr.row-done:hover {
             opacity: 0.65;
         }
+        /* EP Background Watermark */
+        #watermarkOverlay {
+            position: fixed;
+            inset: -10%;
+            z-index: 45;
+            pointer-events: none;
+            overflow: hidden;
+            display: grid;
+            user-select: none;
+        }
+        .watermark-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem;
+            font-weight: 900;
+            letter-spacing: 0.25em;
+            color: rgba(255, 255, 255, 0.035);
+            transform: rotate(-28deg);
+            user-select: none;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-20 selection:bg-amber-500/30 selection:text-amber-200">
+    <!-- Background Watermark Overlay -->
+    <div id="watermarkOverlay" aria-hidden="true"></div>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -3337,13 +3360,37 @@
             showToast('CSV 試算表（含四天王、四把武器與點品表）已匯出下載！', 'success');
         }
 
+// Background Watermark Generator
+        function initWatermark() {
+            const overlay = document.getElementById('watermarkOverlay');
+            if (!overlay) return;
+            overlay.innerHTML = '';
+            const cols = Math.ceil((window.innerWidth * 1.2) / 220) + 1;
+            const rows = Math.ceil((window.innerHeight * 1.2) / 220) + 1;
+            overlay.style.gridTemplateColumns = `repeat(${cols}, 220px)`;
+            overlay.style.gridAutoRows = '220px';
+
+            const total = cols * rows;
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i < total; i++) {
+                const span = document.createElement('span');
+                span.className = 'watermark-item';
+                span.textContent = 'EP';
+                fragment.appendChild(span);
+            }
+            overlay.appendChild(fragment);
+        }
+
         // Initial render & populate quick converter default (1億巨幣)
         window.addEventListener('DOMContentLoaded', () => {
             renderAll();
             setViewFilter('all');
             document.getElementById('conv-gold').value = fmtNum(100000000);
             handleQuickConvert('gold');
+            initWatermark();
         });
+
+        window.addEventListener('resize', initWatermark);
     </script>
 </body>
 </html>
