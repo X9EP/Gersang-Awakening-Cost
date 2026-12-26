@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>巨商 - 覺醒四天王・武・符 & 明王符・武 - 製作成本計算器</title>
+    <title>覺醒四天王・武・符 & 明王符・武 - 製作成本計算器</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script>
@@ -91,7 +91,109 @@
         tr.row-done:hover {
             opacity: 0.65;
         }
-        
+
+        .btn-glow-cyan {
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.6), 0 0 22px rgba(14, 165, 233, 0.35);
+            border-color: rgba(56, 189, 248, 0.85) !important;
+            color: #e0f2fe !important;
+            transition: box-shadow 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+        }
+        .btn-glow-cyan:hover {
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.85), 0 0 30px rgba(14, 165, 233, 0.55);
+            color: #ffffff !important;
+        }
+        .layout-left #appHeader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 300px;
+            border-bottom: none;
+            border-right: 1px solid rgba(51, 65, 85, 0.8);
+            overflow-y: auto;
+            z-index: 40;
+        }
+        .layout-left #appHeader > div {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+        .layout-left #appHeaderInner {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 0.5rem 0;
+            gap: 0.75rem;
+        }
+        .layout-left #summaryCardsGrid {
+            grid-template-columns: 1fr !important;
+        }
+        .layout-left #global-params-panel .grid {
+            grid-template-columns: 1fr !important;
+        }
+        .layout-left #global-params-panel [class*="lg:col-span-"] {
+            grid-column: span 1 / span 1 !important;
+        }
+        .layout-left #global-params-body {
+            padding: 0.75rem;
+        }
+        .layout-left #shared-universal-grid,
+        .layout-left #shared-attr-grid,
+        .layout-left #shared-universal-summary {
+            grid-template-columns: 1fr !important;
+        }
+        .layout-left #rate-per-yi {
+            white-space: nowrap;
+        }
+        .layout-left #global-params-body .flex.items-center.justify-between {
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+        .layout-left #conv-row {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.35rem;
+        }
+        .layout-left #conv-row > span {
+            align-self: center;
+            transform: rotate(90deg);
+            line-height: 1;
+        }
+        .layout-left #conv-points,
+        .layout-left #conv-gold {
+            padding-left: 2.5rem;
+        }
+        .layout-left #actionBtnGroup {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.35rem;
+        }
+        .layout-left #actionBtnGroup .btn-row {
+            flex-wrap: nowrap;
+        }
+        .layout-left #actionBtnGroup .btn-row > * {
+            flex: 1 1 0;
+            text-align: center;
+            justify-content: center;
+        }
+        .layout-left #appMain {
+            margin-left: 300px;
+            width: calc(100% - 300px);
+        }
+        @media (max-width: 1023px) {
+            .layout-left #appHeader {
+                position: sticky;
+                width: 100%;
+                bottom: auto;
+                border-right: none;
+                border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+            }
+            .layout-left #summaryCardsGrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+            .layout-left #appMain {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
         #watermarkOverlay {
             position: fixed;
             inset: -12%;
@@ -112,19 +214,21 @@
             transform: rotate(-28deg);
             user-select: none;
         }
+        @media print {
+            .watermark-item { color: rgba(255, 255, 255, 0.12); }
+        }
     </style>
 </head>
 <body class="min-h-screen pb-20 selection:bg-amber-500/30 selection:text-amber-200">
-    
-    <div id="watermarkOverlay" aria-hidden="true"></div>
 
     
+    <div id="watermarkOverlay" aria-hidden="true"></div>
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     
-    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800 shadow-2xl">
+    <header id="appHeader" class="sticky top-0 z-40 glass-panel border-b border-slate-800 shadow-2xl">
         <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 xl:gap-6">
+            <div id="appHeaderInner" class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 xl:gap-6">
                 
                 <div class="flex items-center gap-3 shrink-0">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black text-xl shrink-0">
@@ -132,15 +236,15 @@
                     </div>
                     <div>
                         <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2 flex-wrap">
-                            巨商 - 覺醒四天王・武・符 & 明王符・武 - 製作成本計算器
-                            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">明王 / 天王分類版</span>
+                            覺醒四天王・武・符 & 明王符・武 - 製作成本計算器
+                                                        
                         </h1>
-                        <p class="text-[11px] text-slate-400">支援【屬性分類】與【明王 / 天王系列分類】雙模式檢視、全域單價連動與點品比價</p>
+                        <button type="button" onclick="toggleDashboardLayout()" id="btn-dash-layout" class="text-[16px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 transition cursor-pointer">◧ 切換左側欄</button>
                     </div>
                 </div>
 
                 
-                <div class="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 min-w-0">
+                <div id="summaryCardsGrid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 min-w-0">
                     
                     <button type="button" onclick="setViewFilter('thunder')" class="w-full text-left bg-gradient-to-br from-amber-600/35 via-amber-900/35 to-slate-950 hover:from-amber-500/45 hover:to-amber-950/60 border-2 border-amber-400/60 rounded-xl px-3 py-2 flex flex-col justify-center transition min-w-0 shadow-md shadow-amber-950/40">
                         <div class="flex items-center justify-between gap-1 flex-wrap">
@@ -203,256 +307,136 @@
                 </div>
             </div>
         </div>
-    </header>
-
     
-    <main class="w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-6">
-
-        
-        <div class="bg-slate-900/85 border border-slate-700/80 rounded-2xl p-3 space-y-2.5 shadow-lg">
-            
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                    
+        <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 pb-3">
+            <section id="global-params-panel" class="bg-slate-900/90 border border-sky-500/35 rounded-2xl overflow-hidden shadow-xl">
+            <div class="bg-gradient-to-r from-sky-950/80 via-slate-900 to-purple-950/50 px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
+                        <span>🎛️</span> 分類篩選 & 全域單價連動
+                    </span>
                     <div class="flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-xl border border-amber-500/35">
                         <button onclick="setSeriesFilter('all')" id="series-all" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow">
-                            🗂️ 全部系列 (22)
+                            全部 (22)
                         </button>
                         <button onclick="setSeriesFilter('mingwang')" id="series-mingwang" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-orange-300 border border-transparent">
-                            🔱 明王系列 <span id="series-mw-badge" class="text-[10px] opacity-80">(明王符・明王武器)</span>
+                            🔱 明王 <span id="series-mw-badge" class="text-[10px] opacity-80">(10)</span>
                         </button>
                         <button onclick="setSeriesFilter('tianwang')" id="series-tianwang" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-sky-300 border border-transparent">
-                            👑 天王系列 <span id="series-tw-badge" class="text-[10px] opacity-80">(覺醒天王・武器・天王符)</span>
+                            👑 天王 <span id="series-tw-badge" class="text-[10px] opacity-80">(12)</span>
                         </button>
                     </div>
-
-                    
                     <div class="flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                        <button onclick="setViewFilter('all')" id="tab-all" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow">
-                            全部屬性
-                        </button>
-                        <button onclick="setViewFilter('thunder')" id="tab-thunder" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-amber-400">
-                            ⚡ 雷
-                        </button>
-                        <button onclick="setViewFilter('water')" id="tab-water" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-cyan-400">
-                            💧 水
-                        </button>
-                        <button onclick="setViewFilter('wind')" id="tab-wind" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-emerald-400">
-                            🌪️ 風
-                        </button>
-                        <button onclick="setViewFilter('fire')" id="tab-fire" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-rose-400">
-                            🔥 火
-                        </button>
-                        <button onclick="setViewFilter('earth')" id="tab-earth" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-amber-500">
-                            🪨 土
-                        </button>
-                        <button onclick="setViewFilter('cash')" id="tab-cash" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-purple-400">
-                            💎 點品表
-                        </button>
+                        <button onclick="setViewFilter('all')" id="tab-all" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow">全部</button>
+                        <button onclick="setViewFilter('thunder')" id="tab-thunder" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-amber-400">⚡雷</button>
+                        <button onclick="setViewFilter('water')" id="tab-water" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-cyan-400">💧水</button>
+                        <button onclick="setViewFilter('wind')" id="tab-wind" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-emerald-400">🌪️風</button>
+                        <button onclick="setViewFilter('fire')" id="tab-fire" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-rose-400">🔥火</button>
+                        <button onclick="setViewFilter('earth')" id="tab-earth" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-amber-500">🪨土</button>
+                        <button onclick="setViewFilter('cash')" id="tab-cash" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-purple-400">💎點品</button>
                     </div>
                 </div>
-
-                
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button onclick="toggleAllSections(true)" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-                        <span>⏬</span> 展開全部區塊
-                    </button>
-                    <button onclick="toggleAllSections(false)" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-                        <span>⏫</span> 收合全部區塊
-                    </button>
-                    <button onclick="toggleAllSubmaterials(true)" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-                        <span>📂</span> 展開子材料
-                    </button>
-                    <button onclick="toggleAllSubmaterials(false)" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-                        <span>📁</span> 收合子材料
-                    </button>
-                    <button onclick="exportBackupJSON()" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-indigo-950/80 hover:bg-indigo-900/80 text-indigo-300 border border-indigo-700/50 transition flex items-center gap-1" title="將所有價錢、庫存與勾選狀態存成 JSON 備份檔，方便帶到第 2 台電腦使用">
-                        <span>💾</span> 匯出備份(JSON)
-                    </button>
-                    <label class="cursor-pointer px-2.5 py-1 rounded-xl text-xs font-medium bg-teal-950/80 hover:bg-teal-900/80 text-teal-300 border border-teal-700/50 transition flex items-center gap-1" title="從 JSON 備份檔還原所有價錢、庫存與勾選狀態">
-                        <span>📂</span> 匯入還原
-                        <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden">
-                    </label>
-                    <button onclick="exportCSV()" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-sky-950/80 hover:bg-sky-900/80 text-sky-300 border border-sky-700/50 transition flex items-center gap-1">
-                        <span>📊</span> 匯出 CSV
-                    </button>
-                    <button onclick="copySummaryText()" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/50 transition flex items-center gap-1">
-                        <span>📋</span> 複製報價
-                    </button>
-                    <button onclick="promptReset()" id="btn-reset" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/50 transition flex items-center gap-1">
-                        <span>↺</span> 重設預設
-                    </button>
+                <div id="actionBtnGroup" class="flex flex-wrap items-center gap-1.5">
+                    <div class="btn-row flex flex-wrap items-center gap-1.5">
+                        <button onclick="toggleAllSections(true)" class="px-2 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">⏬全展開</button>
+                        <button onclick="toggleAllSections(false)" class="px-2 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">⏫全收合</button>
+                    </div>
+                    <div class="btn-row flex flex-wrap items-center gap-1.5">
+                        <button onclick="toggleAllSubmaterials(true)" class="px-2 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">📂子展開</button>
+                        <button onclick="toggleAllSubmaterials(false)" class="px-2 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">📁子收合</button>
+                    </div>
+                    <div class="btn-row flex flex-wrap items-center gap-1.5">
+                        <button onclick="exportBackupJSON()" class="px-2 py-1 rounded-lg text-xs font-medium bg-indigo-950/80 hover:bg-indigo-900/80 text-indigo-300 border border-indigo-700/50 transition whitespace-nowrap" title="匯出 JSON 備份">備份(JSON)</button>
+                        <label class="cursor-pointer px-2 py-1 rounded-lg text-xs font-medium bg-teal-950/80 hover:bg-teal-900/80 text-teal-300 border border-teal-700/50 transition whitespace-nowrap flex items-center justify-center" title="匯入 JSON 還原">
+                            還原(JSON)
+                            <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div class="btn-row flex flex-wrap items-center gap-1.5">
+                        <button onclick="exportCSV()" class="px-2 py-1 rounded-lg text-xs font-medium bg-sky-950/80 hover:bg-sky-900/80 text-sky-300 border border-sky-700/50 transition">📊CSV</button>
+                        <button onclick="copySummaryText()" class="px-2 py-1 rounded-lg text-xs font-medium bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/50 transition">📋報價</button>
+                    </div>
+                    <div class="btn-row flex flex-wrap items-center gap-1.5">
+                        <button onclick="promptReset()" id="btn-reset" class="px-2 py-1 rounded-lg text-xs font-medium bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/50 transition">↺重設</button>
+                        <button onclick="toggleGlobalPanel()" id="btn-global-toggle" class="btn-glow-cyan px-2.5 py-1 rounded-lg bg-sky-900/70 hover:bg-sky-800/80 border border-sky-400/80 text-[11px] font-bold text-sky-100 transition cursor-pointer">收合設定</button>
+                    </div>
                 </div>
             </div>
 
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 pt-2 border-t border-slate-800/90">
-                
-                <div onclick="setSeriesFilter(currentSeries === 'mingwang' ? 'all' : 'mingwang')" id="card-series-mingwang"
-                    class="cursor-pointer bg-gradient-to-r from-orange-950/65 via-slate-950/85 to-slate-950/70 hover:from-orange-900/60 border border-orange-500/35 rounded-xl px-3.5 py-2 flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="px-2 py-1 rounded-lg bg-orange-600/25 border border-orange-400/50 text-orange-200 font-extrabold text-xs shrink-0">明王</span>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-xs sm:text-sm font-bold text-orange-300">🔱 明王系列</span>
-                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-200 border border-orange-400/40">明王符(5)・明王武器(5)</span>
-                            </div>
-                            <p class="text-[11px] text-slate-400 truncate">五大明王符、初階／高級／覺醒明王武器三階段製作</p>
-                        </div>
-                    </div>
-                    <div class="text-right shrink-0 font-mono">
-                        <span class="text-xs sm:text-sm font-extrabold text-orange-300" id="series-mw-total">0</span>
-                        <span class="text-[11px] text-orange-400/85 ml-1" id="series-mw-yi">(0 億)</span>
-                    </div>
-                </div>
-
-                
-                <div onclick="setSeriesFilter(currentSeries === 'tianwang' ? 'all' : 'tianwang')" id="card-series-tianwang"
-                    class="cursor-pointer bg-gradient-to-r from-amber-500/20 via-sky-950/40 to-slate-950/70 hover:from-amber-500/30 border border-amber-300/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="px-2 py-1 rounded-lg bg-amber-300/20 border border-amber-300/50 text-amber-200 font-extrabold text-xs shrink-0">天王</span>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-xs sm:text-sm font-bold text-amber-200">👑 天王系列</span>
-                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-200 border border-amber-300/40">覺醒四天王・武器・天王符(12)</span>
-                            </div>
-                            <p class="text-[11px] text-slate-400 truncate">覺醒四天王、四把覺醒天王武器、初階與覺醒天王符</p>
-                        </div>
-                    </div>
-                    <div class="text-right shrink-0 font-mono">
-                        <span class="text-xs sm:text-sm font-extrabold text-amber-200" id="series-tw-total">0</span>
-                        <span class="text-[11px] text-amber-300/85 ml-1" id="series-tw-yi">(0 億)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-        <div id="reset-confirm-bar" class="hidden bg-rose-950/90 border border-rose-500/50 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-2 text-rose-200 text-sm">
-                <span class="text-lg">⚠️</span>
-                <span>確定要將所有單價、點幣匯率、完成勾選狀態與「已備庫存」重設為預設值嗎？</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <button onclick="confirmReset()" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
-                    確認重設
-                </button>
-                <button onclick="cancelReset()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
-                    取消
-                </button>
-            </div>
-        </div>
-
-        
-        
-        
-        <section id="global-params-panel" class="bg-slate-900/90 border border-sky-500/35 rounded-2xl overflow-hidden shadow-xl">
-            <div class="bg-gradient-to-r from-sky-950/80 via-slate-900 to-purple-950/50 px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <span class="text-lg">🔗</span>
-                    <div>
-                        <h2 class="text-sm sm:text-base font-bold text-white tracking-wide">全域連動單價 & 點幣匯率設定</h2>
-                        <p class="text-[11px] text-slate-400">修改此區匯率或共用材料單價，將即時同步更新四天王、覺醒武器與點品表</p>
-                    </div>
+            <div id="reset-confirm-bar" class="hidden bg-rose-950/90 border-b border-rose-500/50 px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-rose-200 text-xs sm:text-sm">
+                    <span>⚠️ 確定要將所有單價、點幣匯率、完成勾選狀態與「已備庫存」重設為預設值嗎？</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-[11px] text-slate-400 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
-                        單位：遊戲幣 (兩) / 點數
-                    </span>
-                    <button onclick="toggleGlobalPanel()" id="btn-global-toggle" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-slate-200 transition">
-                        收合設定
-                    </button>
+                    <button onclick="confirmReset()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">確認重設</button>
+                    <button onclick="cancelReset()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">取消</button>
                 </div>
             </div>
 
-            <div id="global-params-body" class="p-4 sm:p-5 space-y-4">
-                
-                <div class="bg-slate-950/80 border border-purple-500/25 rounded-xl p-3.5 sm:p-4">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                        
-                        <div class="lg:col-span-4 flex flex-col gap-1.5">
-                            <div class="flex items-center justify-between">
-                                <label for="global-point-rate" class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
-                                    <span>💎</span> 點價 (1點 = X 巨幣)
-                                </label>
-                                <span id="rate-per-yi" class="text-[11px] font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-md">
-                                    1億巨幣 ≈ 219.78 點
-                                </span>
-                            </div>
-                            <div class="relative flex items-center">
-                                <input id="global-point-rate" type="text" inputmode="numeric" value="455,000"
-                                    oninput="formatIntInput(this)"
-                                    onchange="updatePointRate(this.value)"
-                                    class="w-full bg-slate-900 border border-purple-500/50 focus:border-purple-400 focus:ring-1 focus:ring-purple-400 rounded-xl px-3 py-2 text-right font-mono text-base font-bold text-white outline-none transition">
-                                <span class="ml-2 text-xs text-slate-400 shrink-0">兩 / 點</span>
-                            </div>
-                        </div>
-
-                        
-                        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-                            <div class="text-[11px] font-semibold text-slate-400 mb-2 flex items-center justify-between">
-                                <span>⚡ 點數 ⇄ 巨幣 快速雙向換算</span>
-                                <span id="conv-yi-hint" class="text-amber-300/90 font-mono">1 億</span>
-                            </div>
+            <div id="global-params-body" class="p-4 space-y-3">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                    <div class="lg:col-span-7 bg-slate-950/60 border border-slate-800 rounded-xl p-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="toggleUniversalPanel()" class="flex items-center gap-1.5 text-left cursor-pointer">
+                                <span id="btn-univ-toggle-icon" class="text-[10px] text-sky-300">▶</span>
+                                <span class="text-xs font-bold text-slate-200">🌐 全屬性通用材料</span>
+                            </button>
                             <div class="flex items-center gap-2">
-                                <div class="flex-1">
-                                    <div class="relative">
-                                        <input id="conv-points" type="text" inputmode="decimal" placeholder="輸入點數"
-                                            oninput="formatDecimalInput(this); handleQuickConvert('points')"
-                                            class="w-full bg-slate-950 border border-slate-700 focus:border-purple-400 rounded-lg px-2.5 py-1.5 text-right font-mono text-xs sm:text-sm text-purple-200 outline-none">
-                                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 pointer-events-none">點數</span>
-                                    </div>
-                                </div>
-                                <span class="text-slate-500 font-bold text-sm shrink-0">⇄</span>
-                                <div class="flex-1">
-                                    <div class="relative">
-                                        <input id="conv-gold" type="text" inputmode="numeric" placeholder="輸入巨幣"
-                                            oninput="formatIntInput(this); handleQuickConvert('gold')"
-                                            class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-2.5 py-1.5 text-right font-mono text-xs sm:text-sm text-amber-200 outline-none">
-                                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 pointer-events-none">巨幣</span>
-                                    </div>
-                                </div>
+                                <button type="button" onclick="toggleUniversalPanel()" id="point-rate-summary" class="text-xs font-mono font-bold text-purple-200 bg-slate-900 border border-purple-500/40 rounded-lg px-2 py-0.5 shrink-0 cursor-pointer">💎 455,000 兩/點</button>
+                                <button type="button" onclick="toggleUniversalPanel()" class="btn-glow-cyan w-[76px] h-[28px] inline-flex items-center justify-center rounded-lg bg-sky-900/70 hover:bg-sky-800/80 border border-sky-400/80 text-[11px] font-bold text-sky-100 transition cursor-pointer shrink-0 whitespace-nowrap" id="btn-univ-toggle-text">展開編輯</button>
                             </div>
                         </div>
 
-                        
-                        <div class="lg:col-span-3 flex flex-col justify-center bg-slate-900/70 border border-slate-800 rounded-xl p-3">
-                            <label class="flex items-center justify-between cursor-pointer gap-2">
-                                <div>
-                                    <div class="text-xs font-bold text-emerald-300">封印珠/封印書自動連動</div>
-                                    <div class="text-[10px] text-slate-400 mt-0.5">跟隨點價計算 (168 / 268點)</div>
+                        <div id="shared-universal-summary" class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+
+                        <div id="shared-universal-details" class="hidden mt-2.5 space-y-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center bg-slate-900/75 border border-purple-500/25 rounded-xl p-2.5">
+                                <div class="sm:col-span-5 flex flex-col gap-1">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <label for="global-point-rate" class="text-xs font-bold text-purple-300">💎 點價設定</label>
+                                        <span id="rate-per-yi" class="text-[11px] font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-md">1億巨幣 ≈ 219.78 點</span>
+                                    </div>
+                                    <div class="relative flex items-center">
+                                        <input id="global-point-rate" type="text" inputmode="numeric" value="455,000"
+                                            oninput="formatIntInput(this)"
+                                            onchange="updatePointRate(this.value)"
+                                            class="w-full bg-slate-950 border border-purple-500/50 focus:border-purple-400 focus:ring-1 focus:ring-purple-400 rounded-xl px-3 py-1.5 text-right font-mono text-sm font-bold text-white outline-none transition">
+                                        <span class="ml-2 text-xs text-slate-400 shrink-0">兩/點</span>
+                                    </div>
                                 </div>
-                                <input id="toggle-link-seals" type="checkbox" checked onchange="toggleLinkSeals(this.checked)"
-                                    class="w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0">
-                            </label>
+
+                                <div class="sm:col-span-7 bg-slate-950/70 border border-slate-800 rounded-xl p-2">
+                                    <div class="text-[11px] font-semibold text-slate-400 mb-1 flex items-center justify-between">
+                                        <span>⚡ 點數 ⇄ 巨幣 快速換算</span>
+                                        <span id="conv-yi-hint" class="text-amber-300/90 font-mono">1 億</span>
+                                    </div>
+                                    <div id="conv-row" class="flex items-center gap-2">
+                                        <div class="flex-1 relative">
+                                            <input id="conv-points" type="text" inputmode="decimal" placeholder="輸入點數"
+                                                oninput="formatDecimalInput(this); handleQuickConvert('points')"
+                                                class="w-full bg-slate-900 border border-slate-700 focus:border-purple-400 rounded-lg pl-10 pr-2.5 py-1 text-right font-mono text-xs sm:text-sm text-purple-200 outline-none">
+                                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 pointer-events-none">點數</span>
+                                        </div>
+                                        <span class="text-slate-500 font-bold text-sm shrink-0">⇄</span>
+                                        <div class="flex-1 relative">
+                                            <input id="conv-gold" type="text" inputmode="numeric" placeholder="輸入巨幣"
+                                                oninput="formatIntInput(this); handleQuickConvert('gold')"
+                                                class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-lg pl-10 pr-2.5 py-1 text-right font-mono text-xs sm:text-sm text-amber-200 outline-none">
+                                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 pointer-events-none">巨幣</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="shared-universal-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
                         </div>
                     </div>
-                </div>
 
-                
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    
-                    <div class="lg:col-span-7 bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                                <span>🌐</span> 全屬性通用材料（連動四天王與武器）
-                            </span>
-                        </div>
-                        <div id="shared-universal-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            
-                        </div>
-                    </div>
-
-                    
                     <div id="shared-attr-box" class="lg:col-span-5 bg-slate-950/60 border border-amber-500/20 rounded-xl p-3 transition-colors">
                         <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                             <div class="flex items-center gap-2">
-                                <span id="shared-attr-title" class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                                    <span>⚡</span> 雷屬性共用材料
-                                </span>
-                                <div id="shared-attr-pills" class="inline-flex items-center gap-0.5 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
-                                    
-                                </div>
+                                <span id="shared-attr-title" class="text-xs font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> 雷屬性共用材料</span>
+                                <div id="shared-attr-pills" class="inline-flex items-center gap-0.5 bg-slate-900 p-0.5 rounded-lg border border-slate-800"></div>
                             </div>
                             <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-900 hover:bg-slate-800 border border-amber-500/30 rounded-md px-2 py-0.5 transition">
                                 <input id="toggle-sync-s1-orb" type="checkbox" onchange="toggleSyncS1Orb(this.checked)"
@@ -460,13 +444,19 @@
                                 <span class="text-[10px] font-medium text-amber-300">同步精氣之珠至四天王</span>
                             </label>
                         </div>
-                        <div id="shared-attr-grid" class="grid grid-cols-3 gap-2">
-                            
-                        </div>
+                        <div id="shared-attr-grid" class="grid grid-cols-3 gap-2"></div>
                     </div>
                 </div>
             </div>
         </section>
+        </div>
+    </header>
+
+    
+    <main id="appMain" class="w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-6">
+
+        
+        
 
         
         
@@ -1450,7 +1440,7 @@
 </main>
 
 <script>
-    const STORAGE_KEY = 'gersang_awakening_calc_v38';
+    const STORAGE_KEY = 'gersang_awakening_calc_v50';
     const PREV_STORAGE_KEY = 'gersang_awakening_calc_v36';
 
     function getDefaultCashItems() {
@@ -1827,6 +1817,8 @@
                 syncS1OrbToShared: false,
                 s3Expanded: true,
                 globalExpanded: true,
+                pointRateExpanded: false,
+                universalExpanded: false,
                 sectionExpanded: {
                     s1: false, s2: false, mw1: false, mww1: false, tw1: false,
                     s4: false, w4: false, mw4: false, mww4: false, tw4: false,
@@ -1855,7 +1847,7 @@
 
             s2: {
                 shared: {
-                    awakeningStone: { label: '覺醒石', price: 631540000 },
+                    awakeningStone: { label: '覺醒石', price: 631540000, points: 1388 },
                     sealBead: { label: '封印珠', price: 76440000, points: 168 },
                     sealBook: { label: '封印書', price: 121940000, points: 268 },
                     fiveColorPowder: { label: '五色粉末', price: 3930000 },
@@ -2495,6 +2487,9 @@
             }
         });
         if (loadedState.s2 && loadedState.s2.shared) {
+            if (loadedState.s2.shared.awakeningStone && !loadedState.s2.shared.awakeningStone.points) {
+                loadedState.s2.shared.awakeningStone.points = 1388;
+            }
             const nmDefaults = {
                 nightmareOrbThunder: { label: '噩夢之珠(雷)', price: 150000000 },
                 nightmareOrbWater: { label: '噩夢之珠(水)', price: 150000000 },
@@ -2777,25 +2772,26 @@
     }
 
     function syncLinkedSealPrices() {
-        if (state.global.linkSealsToRate) {
-            const rate = Math.max(1, Number(state.global.pointRate) || 455000);
-            const sealBeadItem = state.cashItems.find(i => i.id === 'seal_bead');
-            const sealBookItem = state.cashItems.find(i => i.id === 'seal_book');
-            const awStoneItem = state.cashItems.find(i => i.id === 'awakening_stone_cash');
-            const beadPts = sealBeadItem ? sealBeadItem.points : 168;
-            const bookPts = sealBookItem ? sealBookItem.points : 268;
+        state.global.linkSealsToRate = true;
+        const rate = Math.max(1, Number(state.global.pointRate) || 455000);
+        const sealBeadItem = state.cashItems.find(i => i.id === 'seal_bead');
+        const sealBookItem = state.cashItems.find(i => i.id === 'seal_book');
+        const awStoneItem = state.cashItems.find(i => i.id === 'awakening_stone_cash');
+        const beadPts = sealBeadItem ? sealBeadItem.points : 168;
+        const bookPts = sealBookItem ? sealBookItem.points : 268;
+        const awPts = awStoneItem && awStoneItem.points > 0 ? awStoneItem.points : 1388;
 
-            state.s2.shared.sealBead.points = beadPts;
-            state.s2.shared.sealBead.price = beadPts * rate;
-            state.s2.shared.sealBook.points = bookPts;
-            state.s2.shared.sealBook.price = bookPts * rate;
+        state.s2.shared.sealBead.points = beadPts;
+        state.s2.shared.sealBead.price = beadPts * rate;
+        state.s2.shared.sealBook.points = bookPts;
+        state.s2.shared.sealBook.price = bookPts * rate;
+        state.s2.shared.awakeningStone.points = awPts;
 
-            if (awStoneItem && awStoneItem.points > 0) {
-                const p2g = awStoneItem.points * rate;
-                const auc = Number(awStoneItem.auctionPrice) || 0;
-                if (auc > 0 && p2g < auc && !state.s2.shared.awakeningStone._manualOverride) {
-                    state.s2.shared.awakeningStone.price = p2g;
-                }
+        if (awStoneItem && awStoneItem.points > 0) {
+            const p2g = awStoneItem.points * rate;
+            const auc = Number(awStoneItem.auctionPrice) || 0;
+            if (auc > 0 && p2g < auc && !state.s2.shared.awakeningStone._manualOverride) {
+                state.s2.shared.awakeningStone.price = p2g;
             }
         }
     }
@@ -3338,10 +3334,10 @@
             }
         });
 
-        document.getElementById('series-mw-total').textContent = fmtNum(calc.mingwangTotal);
-        document.getElementById('series-mw-yi').textContent = `(${fmtYi(calc.mingwangTotal)})`;
-        document.getElementById('series-tw-total').textContent = fmtNum(calc.tianwangTotal);
-        document.getElementById('series-tw-yi').textContent = `(${fmtYi(calc.tianwangTotal)})`;
+        const _series_mw_total = document.getElementById('series-mw-total'); if (_series_mw_total) _series_mw_total.textContent = fmtNum(calc.mingwangTotal);
+        const _series_mw_yi = document.getElementById('series-mw-yi'); if (_series_mw_yi) _series_mw_yi.textContent = `(${fmtYi(calc.mingwangTotal)})`;
+        const _series_tw_total = document.getElementById('series-tw-total'); if (_series_tw_total) _series_tw_total.textContent = fmtNum(calc.tianwangTotal);
+        const _series_tw_yi = document.getElementById('series-tw-yi'); if (_series_tw_yi) _series_tw_yi.textContent = `(${fmtYi(calc.tianwangTotal)})`;
 
         const attrGroups = [
             { id: 'thunder', keys: ['s1', 's2', 'mw1', 'mww1', 'tw1'], sub: `龍天 ${fmtYi(calc.s1.total)} / 弓 ${fmtYi(calc.s2.total)} / 明武 ${fmtYi(calc.mww1.total)}` },
@@ -3371,9 +3367,19 @@
         }
         const ptsPerYi = (100000000 / rate).toFixed(2);
         document.getElementById('rate-per-yi').textContent = `1億巨幣 ≈ ${ptsPerYi} 點`;
-        document.getElementById('s3-rate-badge').textContent = `1點 = ${fmtNum(rate)} 兩`;
+        const prSummary = document.getElementById('point-rate-summary');
+        if (prSummary) prSummary.textContent = `💎 ${fmtNum(rate)} 兩/點`;
 
-        document.getElementById('toggle-link-seals').checked = Boolean(state.global.linkSealsToRate);
+        const univOpen = Boolean(state.global.universalExpanded);
+        const univDetails = document.getElementById('shared-universal-details');
+        const univSum = document.getElementById('shared-universal-summary');
+        const univIcon = document.getElementById('btn-univ-toggle-icon');
+        const univText = document.getElementById('btn-univ-toggle-text');
+        if (univDetails) univDetails.classList.toggle('hidden', !univOpen);
+        if (univSum) univSum.classList.toggle('hidden', univOpen);
+        if (univIcon) univIcon.textContent = univOpen ? '▼' : '▶';
+        if (univText) univText.textContent = univOpen ? '收合' : '展開編輯';
+        document.getElementById('s3-rate-badge').textContent = `1點 = ${fmtNum(rate)} 兩`;
         document.getElementById('toggle-sync-s1-orb').checked = Boolean(state.global.syncS1OrbToShared);
 
         const globalBody = document.getElementById('global-params-body');
@@ -3422,6 +3428,7 @@
 
         renderSection3();
         applyVisibilityFilters();
+        applyDashboardLayout();
     }
 
     function renderSharedCard(key, item, linkSeals, attrAccent = null) {
@@ -3530,6 +3537,18 @@
         document.getElementById('shared-universal-grid').innerHTML = universalKeys
             .map(k => renderSharedCard(k, sh[k], linkSeals))
             .join('');
+
+        const univSumEl = document.getElementById('shared-universal-summary');
+        if (univSumEl) {
+            univSumEl.innerHTML = universalKeys.map(k => {
+                const it = sh[k];
+                const colorClass = k === 'awakeningStone' ? 'text-amber-300 border-amber-500/35' : ((k === 'sealBead' || k === 'sealBook') ? 'text-emerald-300 border-emerald-500/35' : 'text-sky-300 border-slate-700');
+                return `<div class="flex items-center justify-between gap-2 bg-slate-900/90 border ${colorClass} rounded-lg px-2.5 py-1.5 text-xs">
+                    <span class="font-medium truncate">${it.label}</span>
+                    <span class="font-mono font-bold text-slate-100 shrink-0">${fmtYi(it.price)}</span>
+                </div>`;
+            }).join('');
+        }
 
         const attrBox = document.getElementById('shared-attr-box');
         if (attrBox) {
@@ -5515,6 +5534,33 @@
         return isNaN(n) || n < 0 ? 0 : Math.floor(n);
     }
 
+    function toggleDashboardLayout() {
+        state.global.dashboardLayout = state.global.dashboardLayout === 'left' ? 'top' : 'left';
+        saveState();
+        applyDashboardLayout();
+    }
+
+    function applyDashboardLayout() {
+        const isLeft = state.global.dashboardLayout === 'left';
+        document.body.classList.toggle('layout-left', isLeft);
+        const btn = document.getElementById('btn-dash-layout');
+        if (btn) {
+            btn.textContent = isLeft ? '⬒ 切換上方欄' : '◧ 切換左側欄';
+        }
+    }
+
+    function togglePointRatePanel() {
+        state.global.pointRateExpanded = !Boolean(state.global.pointRateExpanded);
+        saveState();
+        renderAll();
+    }
+
+    function toggleUniversalPanel() {
+        state.global.universalExpanded = !Boolean(state.global.universalExpanded);
+        saveState();
+        renderAll();
+    }
+
     function toggleGlobalPanel() {
         state.global.globalExpanded = state.global.globalExpanded === false ? true : false;
         saveState();
@@ -6283,11 +6329,24 @@
         showToast('已重設所有設定與庫存為預設值', 'info');
     }
 
+    
     (function initWatermark() {
         const TEXT = 'EP2i80721';
+        function isGitHubPagesHost() {
+            const h = (location.hostname || '').toLowerCase();
+            return h.endsWith('.github.io') || h === 'github.io';
+        }
+        const el = document.getElementById('watermarkOverlay');
+        if (!el) return;
+        if (!isGitHubPagesHost()) {
+            el.classList.add('hidden');
+            el.style.display = 'none';
+            el.replaceChildren();
+            return;
+        }
+        el.classList.remove('hidden');
+        el.style.display = 'grid';
         function renderWatermark() {
-            const el = document.getElementById('watermarkOverlay');
-            if (!el) return;
             const cols = Math.max(3, Math.ceil(window.innerWidth / 280) + 1);
             const rows = Math.max(3, Math.ceil(window.innerHeight / 200) + 1);
             el.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
@@ -6304,6 +6363,13 @@
         }
         renderWatermark();
         window.addEventListener('resize', renderWatermark, { passive: true });
+        setInterval(() => {
+            if (el.classList.contains('hidden') || getComputedStyle(el).display === 'none') {
+                el.classList.remove('hidden');
+                el.style.display = 'grid';
+                renderWatermark();
+            }
+        }, 1500);
     })();
 
     renderAll();
